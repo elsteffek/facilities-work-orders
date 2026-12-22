@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A prototype facilities work order request and maintenance tracking website.">
+  <title>Facilities Work Orders</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Facilities Work Orders home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M9 10h6"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>Facilities</strong><span>Work Orders</span></span>
+    </a>
+    <div class="header-actions">
+      <span class="prototype-badge">Prototype</span>
+      <button class="button button-secondary" id="role-toggle" type="button">Maintenance view</button>
+    </div>
+  </header>
+  <main class="page-shell">
+    <section class="hero">
+      <div><p class="eyebrow">Facilities operations</p><h1>Work orders, clearly tracked.</h1><p class="hero-copy">Submit a facilities request or review and update requests from the maintenance queue.</p></div>
+      <div class="view-tabs" role="tablist" aria-label="Website views">
+        <button class="view-tab active" id="request-tab" type="button" role="tab" aria-selected="true" data-view="request">New request</button>
+        <button class="view-tab" id="queue-tab" type="button" role="tab" aria-selected="false" data-view="queue">Maintenance queue</button>
+      </div>
+    </section>
+    <section id="request-view" class="view" role="tabpanel" aria-labelledby="request-tab">
+      <div class="request-layout">
+        <article class="card form-card">
+          <div class="card-heading"><div><p class="section-kicker">Requester view</p><h2>Submit a work order request</h2></div><span class="step-chip">Takes about a minute</span></div>
+          <form id="request-form">
+            <div class="field"><label for="location">Location <span aria-hidden="true">*</span></label><select id="location" name="location" required><option value="" selected disabled>Select a location</option><option value="TMC">TMC</option><option value="PAC">PAC</option><option value="WND">WND</option><option value="CAR">CAR</option><option value="OPC">OPC</option><option value="JCP">JCP</option></select></div>
+            <div class="field"><label for="title">Request title <span aria-hidden="true">*</span></label><select id="title" name="title" required><option value="" selected disabled>Choose a request type</option><option value="General maintenance">General maintenance</option><option value="Plumbing">Plumbing</option><option value="Electrical">Electrical</option><option value="HVAC">HVAC</option><option value="Lighting">Lighting</option><option value="Door or lock">Door or lock</option><option value="Cleaning or janitorial">Cleaning or janitorial</option><option value="Safety or hazard">Safety or hazard</option><option value="Other">Other</option></select></div>
+            <div class="field"><label for="description">Description <span aria-hidden="true">*</span></label><textarea id="description" name="description" rows="6" required placeholder="Describe the issue, its location within the building, and any details maintenance should know."></textarea><p class="field-help">Required. Include enough detail for maintenance to review the request.</p></div>
+            <button class="button button-primary submit-button" type="submit">Submit request</button>
+          </form>
+        </article>
+        <aside class="card workflow-card">
+          <p class="section-kicker">How it works</p><h2>From request to resolution</h2>
+          <ol class="workflow-list">
+            <li><span>1</span><div><strong>Maintenance review</strong><p>Requests start as Pending until approved or denied.</p></div></li>
+            <li><span>2</span><div><strong>Open</strong><p>Approved requests are ready for maintenance to start.</p></div></li>
+            <li><span>3</span><div><strong>Work updates</strong><p>Move to In progress or On hold, with an optional detail.</p></div></li>
+            <li><span>4</span><div><strong>Closed</strong><p>Mark the request Closed when the work is finished.</p></div></li>
+          </ol>
+          <div class="location-panel"><h3>Request locations</h3><div class="location-codes" aria-label="Available location codes"><span>TMC</span><span>PAC</span><span>WND</span><span>CAR</span><span>OPC</span><span>JCP</span></div></div>
+        </aside>
+      </div>
+      <section class="card recent-card" aria-labelledby="recent-heading"><div class="list-heading"><div><p class="section-kicker">Saved in this browser</p><h2 id="recent-heading">Your requests</h2></div><span class="count-chip" id="request-count">0 requests</span></div><div id="requester-list" class="request-list"></div></section>
+    </section>
+    <section id="queue-view" class="view hidden" role="tabpanel" aria-labelledby="queue-tab" hidden>
+      <div class="queue-heading"><div><p class="section-kicker">Maintenance view</p><h2>Review and update requests</h2><p>Approve new requests, then track work from Open through resolution.</p></div><button class="button button-secondary" id="export-button" type="button">Export JSON</button></div>
+      <div class="stats-grid" id="stats-grid" aria-label="Request status totals"></div>
+      <div class="card queue-card"><div class="queue-controls"><div class="field compact-field"><label for="status-filter">Filter by status</label><select id="status-filter"><option value="All">All statuses</option><option value="Pending">Pending</option><option value="Open">Open</option><option value="In progress">In progress</option><option value="On hold">On hold</option><option value="Closed">Closed</option><option value="Denied">Denied</option></select></div><div class="field compact-field search-field"><label for="search">Search requests</label><input id="search" type="search" placeholder="Search ID, location, title, or description"></div></div><div id="queue-list" class="queue-list"></div></div>
+    </section>
+  </main>
+  <footer class="app-footer"><p><strong>Prototype note:</strong> Roles demonstrate the workflow only. Requests are stored in this browser and are not shared between users or devices.</p></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
