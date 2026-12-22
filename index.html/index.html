@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A prototype facilities work order request and maintenance tracking website.">
+  <title>Facilities Work Orders</title>
+  <style>:root{--ink:#172b3a;--muted:#607180;--navy:#123b4a;--teal:#0d7c78;--teal-dark:#096461;--teal-soft:#e8f5f3;--surface:#ffffff;--canvas:#f3f6f7;--line:#dce5e8;--amber:#9a5b00;--amber-soft:#fff3d9;--blue:#245ea8;--blue-soft:#eaf2ff;--purple:#6941a5;--purple-soft:#f1ebff;--orange:#a34b18;--orange-soft:#fff0e5;--green:#24734a;--green-soft:#e8f6ee;--red:#a43b3b;--red-soft:#fbecec;--shadow:0 10px 30px rgba(23,43,58,0.07);--radius:16px;}*{box-sizing:border-box;}body{margin:0;color:var(--ink);background:var(--canvas);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.5;}button,input,select,textarea{font:inherit;}button,select{cursor:pointer;}.app-header{min-height:76px;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px;color:#fff;background:var(--navy);}.brand{display:inline-flex;align-items:center;gap:12px;color:inherit;text-decoration:none;}.brand-mark{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;color:#bce8df;background:rgba(255,255,255,0.1);}.brand-mark svg{width:26px;height:26px;}.brand-copy{display:flex;flex-direction:column;line-height:1.15;}.brand-copy strong{font-size:1.05rem;letter-spacing:0.02em;}.brand-copy span{margin-top:4px;color:#c7d7dd;font-size:0.82rem;}.header-actions{display:flex;align-items:center;gap:12px;}.prototype-badge{padding:5px 10px;border:1px solid rgba(255,255,255,0.25);border-radius:999px;color:#d9e7eb;font-size:0.75rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;}.page-shell{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:42px 0 56px;}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:30px;}.eyebrow,.section-kicker{margin:0 0 7px;color:var(--teal);font-size:0.75rem;font-weight:800;letter-spacing:0.11em;text-transform:uppercase;}h1,h2,h3,p{margin-top:0;}h1{margin-bottom:10px;font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-0.04em;}h2{margin-bottom:8px;font-size:1.3rem;line-height:1.25;letter-spacing:-0.02em;}h3{margin-bottom:10px;font-size:0.95rem;}.hero-copy{max-width:650px;margin-bottom:0;color:var(--muted);}.view-tabs{display:flex;padding:4px;border:1px solid var(--line);border-radius:12px;background:#fff;}.view-tab{padding:9px 15px;border:0;border-radius:8px;color:var(--muted);background:transparent;font-weight:700;}.view-tab.active{color:#fff;background:var(--teal);box-shadow:0 3px 8px rgba(13,124,120,0.2);}.view-tab:focus-visible,.button:focus-visible{outline:3px solid rgba(13,124,120,0.28);outline-offset:2px;}.view{animation:fade-in 180ms ease-out;}.hidden,[hidden]{display:none !important;}.request-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,0.85fr);gap:22px;align-items:start;}.card{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow);}.form-card,.workflow-card,.recent-card,.queue-card{padding:26px;}.card-heading,.list-heading,.queue-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}.card-heading{margin-bottom:24px;}.step-chip,.count-chip{flex:none;padding:5px 10px;border-radius:999px;color:var(--muted);background:#eef3f4;font-size:0.78rem;font-weight:700;}.field{margin-bottom:20px;}.field label{display:block;margin-bottom:7px;font-size:0.9rem;font-weight:750;}.field label span{color:var(--red);}select,input,textarea{width:100%;border:1px solid #cbd9de;border-radius:9px;color:var(--ink);background:#fff;transition:border-color 120ms,box-shadow 120ms;}select,input{min-height:44px;padding:9px 12px;}textarea{padding:12px;resize:vertical;}select:focus,input:focus,textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,124,120,0.12);}.field-help{margin:7px 0 0;color:var(--muted);font-size:0.8rem;}.button{min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:9px;font-weight:750;}.button-primary{color:#fff;background:var(--teal);}.button-primary:hover{background:var(--teal-dark);}.button-secondary{color:var(--ink);border-color:var(--line);background:#fff;}.app-header .button-secondary{color:#fff;border-color:rgba(255,255,255,0.25);background:rgba(255,255,255,0.08);}.button-danger{color:var(--red);border-color:#efcccc;background:#fff;}.button-danger:hover{background:var(--red-soft);}.submit-button{width:100%;min-height:46px;}.workflow-card{background:#f9fbfb;}.workflow-list{margin:22px 0;padding:0;list-style:none;}.workflow-list li{display:flex;gap:12px;margin-bottom:18px;}.workflow-list li > span{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:var(--teal-dark);background:var(--teal-soft);font-size:0.8rem;font-weight:800;}.workflow-list strong{font-size:0.9rem;}.workflow-list p{margin:3px 0 0;color:var(--muted);font-size:0.82rem;}.location-panel{padding-top:18px;border-top:1px solid var(--line);}.location-codes{display:flex;flex-wrap:wrap;gap:7px;}.location-codes span{padding:5px 9px;border:1px solid #cfe3df;border-radius:6px;color:var(--teal-dark);background:var(--teal-soft);font-size:0.75rem;font-weight:800;}.recent-card{margin-top:22px;}.list-heading{margin-bottom:20px;}.request-list,.queue-list{display:grid;gap:14px;}.empty-state{padding:28px 20px;border:1px dashed #cbd9de;border-radius:12px;color:var(--muted);background:#fafcfc;text-align:center;}.empty-state strong{display:block;margin-bottom:5px;color:var(--ink);}.empty-state p{margin:0;font-size:0.88rem;}.request-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:17px;border:1px solid var(--line);border-radius:12px;background:#fff;}.request-item h3{margin:5px 0 6px;font-size:1rem;}.request-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:0.8rem;}.request-description{margin:10px 0 0;color:#425764;white-space:pre-wrap;overflow-wrap:anywhere;}.request-item .status-badge{align-self:start;}.queue-heading{margin-bottom:24px;}.queue-heading p:not(.section-kicker){margin-bottom:0;color:var(--muted);}.stats-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:22px;}.stat-card{padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;}.stat-card span{display:block;color:var(--muted);font-size:0.76rem;font-weight:700;}.stat-card strong{display:block;margin-top:5px;font-size:1.55rem;line-height:1;}.queue-controls{display:grid;grid-template-columns:minmax(180px,0.35fr) minmax(240px,1fr);gap:16px;margin-bottom:22px;}.compact-field{margin:0;}.search-field label{color:var(--muted);}.queue-item{padding:20px;border:1px solid var(--line);border-radius:12px;background:#fff;}.queue-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}.queue-item h3{margin:6px 0;font-size:1.05rem;}.queue-item .request-description{margin-top:8px;}.queue-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line);}.queue-actions .button{min-height:36px;padding:7px 12px;font-size:0.82rem;}.detail-control{display:flex;align-items:center;gap:10px;margin-top:16px;}.detail-control label{color:var(--muted);font-size:0.82rem;font-weight:700;}.detail-control select{max-width:290px;min-height:38px;padding:7px 10px;}.status-badge{display:inline-flex;align-items:center;gap:6px;width:fit-content;padding:5px 9px;border-radius:999px;font-size:0.75rem;font-weight:800;white-space:nowrap;}.status-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;}.status-pending{color:var(--amber);background:var(--amber-soft);}.status-open{color:var(--blue);background:var(--blue-soft);}.status-in-progress{color:var(--purple);background:var(--purple-soft);}.status-on-hold{color:var(--orange);background:var(--orange-soft);}.status-closed{color:var(--green);background:var(--green-soft);}.status-denied{color:var(--red);background:var(--red-soft);}.detail-label{margin:8px 0 0;color:var(--muted);font-size:0.82rem;}.app-footer{padding:0 24px 28px;color:var(--muted);text-align:center;font-size:0.8rem;}.app-footer p{max-width:850px;margin:0 auto;}.toast{position:fixed;right:24px;bottom:24px;z-index:10;max-width:380px;padding:13px 17px;border:1px solid #b8ded5;border-radius:10px;color:#175c46;background:#edf9f4;box-shadow:var(--shadow);font-size:0.88rem;font-weight:700;}@keyframes fade-in{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}@media (max-width:900px){.hero{align-items:flex-start;flex-direction:column;}.request-layout{grid-template-columns:1fr;}.stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}@media (max-width:620px){.app-header{padding:14px 18px;}.brand-copy span,.prototype-badge{display:none;}.page-shell{width:min(100% - 28px,1180px);padding-top:28px;}.view-tabs{width:100%;}.view-tab{flex:1;}.form-card,.workflow-card,.recent-card,.queue-card{padding:20px;}.card-heading,.list-heading,.queue-heading,.queue-item-top{flex-direction:column;}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.queue-controls{grid-template-columns:1fr;}.request-item{grid-template-columns:1fr;}.detail-control{align-items:flex-start;flex-direction:column;}.detail-control select{max-width:100%;}.toast{right:14px;bottom:14px;left:14px;}}</style>
+  
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./" aria-label="Facilities Work Orders home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 20V8l8-4 8 4v12M8 20v-6h8v6M9 10h6"/>
+        </svg>
+      </span>
+      <span class="brand-copy"><strong>Facilities</strong><span>Work Orders</span></span>
+    </a>
+    <div class="header-actions">
+      <span class="prototype-badge">Prototype</span>
+      <button class="button button-secondary" id="role-toggle" type="button">Maintenance view</button>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Facilities operations</p>
+        <h1>Work orders, clearly tracked.</h1>
+        <p class="hero-copy">Submit a facilities request or review and update requests from the maintenance queue.</p>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="Website views">
+        <button class="view-tab active" id="request-tab" type="button" role="tab" aria-selected="true" data-view="request">New request</button>
+        <button class="view-tab" id="queue-tab" type="button" role="tab" aria-selected="false" data-view="queue">Maintenance queue</button>
+      </div>
+    </section>
+
+    <section id="request-view" class="view" role="tabpanel" aria-labelledby="request-tab">
+      <div class="request-layout">
+        <article class="card form-card">
+          <div class="card-heading">
+            <div>
+              <p class="section-kicker">Requester view</p>
+              <h2>Submit a work order request</h2>
+            </div>
+            <span class="step-chip">Takes about a minute</span>
+          </div>
+          <form id="request-form">
+            <div class="field">
+              <label for="location">Location <span aria-hidden="true">*</span></label>
+              <select id="location" name="location" required>
+                <option value="" selected disabled>Select a location</option>
+                <option value="TMC">TMC</option>
+                <option value="PAC">PAC</option>
+                <option value="WND">WND</option>
+                <option value="CAR">CAR</option>
+                <option value="OPC">OPC</option>
+                <option value="JCP">JCP</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="title">Request title <span aria-hidden="true">*</span></label>
+              <select id="title" name="title" required>
+                <option value="" selected disabled>Choose a request type</option>
+                <option value="General maintenance">General maintenance</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Electrical">Electrical</option>
+                <option value="HVAC">HVAC</option>
+                <option value="Lighting">Lighting</option>
+                <option value="Door or lock">Door or lock</option>
+                <option value="Cleaning or janitorial">Cleaning or janitorial</option>
+                <option value="Safety or hazard">Safety or hazard</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="description">Description <span aria-hidden="true">*</span></label>
+              <textarea id="description" name="description" rows="6" required placeholder="Describe the issue, its location within the building, and any details maintenance should know."></textarea>
+              <p class="field-help">Required. Include enough detail for maintenance to review the request.</p>
+            </div>
+            <button class="button button-primary submit-button" type="submit">Submit request</button>
+          </form>
+        </article>
+
+        <aside class="card workflow-card">
+          <p class="section-kicker">How it works</p>
+          <h2>From request to resolution</h2>
+          <ol class="workflow-list">
+            <li><span>1</span><div><strong>Maintenance review</strong><p>Requests start as Pending until approved or denied.</p></div></li>
+            <li><span>2</span><div><strong>Open</strong><p>Approved requests are ready for maintenance to start.</p></div></li>
+            <li><span>3</span><div><strong>Work updates</strong><p>Move to In progress or On hold, with an optional detail.</p></div></li>
+            <li><span>4</span><div><strong>Closed</strong><p>Mark the request Closed when the work is finished.</p></div></li>
+          </ol>
+          <div class="location-panel">
+            <h3>Request locations</h3>
+            <div class="location-codes" aria-label="Available location codes">
+              <span>TMC</span><span>PAC</span><span>WND</span><span>CAR</span><span>OPC</span><span>JCP</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="card recent-card" aria-labelledby="recent-heading">
+        <div class="list-heading">
+          <div>
+            <p class="section-kicker">Saved in this browser</p>
+            <h2 id="recent-heading">Your requests</h2>
+          </div>
+          <span class="count-chip" id="request-count">0 requests</span>
+        </div>
+        <div id="requester-list" class="request-list"></div>
+      </section>
+    </section>
+
+    <section id="queue-view" class="view hidden" role="tabpanel" aria-labelledby="queue-tab" hidden>
+      <div class="queue-heading">
+        <div>
+          <p class="section-kicker">Maintenance view</p>
+          <h2>Review and update requests</h2>
+          <p>Approve new requests, then track work from Open through resolution.</p>
+        </div>
+        <button class="button button-secondary" id="export-button" type="button">Export JSON</button>
+      </div>
+
+      <div class="stats-grid" id="stats-grid" aria-label="Request status totals"></div>
+
+      <div class="card queue-card">
+        <div class="queue-controls">
+          <div class="field compact-field">
+            <label for="status-filter">Filter by status</label>
+            <select id="status-filter">
+              <option value="All">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Open">Open</option>
+              <option value="In progress">In progress</option>
+              <option value="On hold">On hold</option>
+              <option value="Closed">Closed</option>
+              <option value="Denied">Denied</option>
+            </select>
+          </div>
+          <div class="field compact-field search-field">
+            <label for="search">Search requests</label>
+            <input id="search" type="search" placeholder="Search ID, location, title, or description">
+          </div>
+        </div>
+        <div id="queue-list" class="queue-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p><strong>Prototype note:</strong> Roles demonstrate the workflow only. Requests are stored in this browser and are not shared between users or devices.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script>(() => {
+'use strict';
+const STORAGE_KEY = 'facilities-work-orders-v1';
+const statuses = ['Pending', 'Open', 'In progress', 'On hold', 'Closed', 'Denied'];
+const statusClasses = {
+'Pending': 'status-pending',
+'Open': 'status-open',
+'In progress': 'status-in-progress',
+'On hold': 'status-on-hold',
+'Closed': 'status-closed',
+'Denied': 'status-denied'
+};
+const form = document.getElementById('request-form');
+const descriptionField = document.getElementById('description');
+const requesterList = document.getElementById('requester-list');
+const requestCount = document.getElementById('request-count');
+const queueList = document.getElementById('queue-list');
+const statsGrid = document.getElementById('stats-grid');
+const statusFilter = document.getElementById('status-filter');
+const searchField = document.getElementById('search');
+const roleToggle = document.getElementById('role-toggle');
+const toast = document.getElementById('toast');
+let toastTimer;
+let currentView = 'request';
+let requests = loadRequests();
+function loadRequests() {
+try {
+const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+if (!Array.isArray(saved)) return [];
+return saved.filter(item => item && typeof item.id === 'string' && statuses.includes(item.status));
+} catch (error) {
+return [];
+}
+}
+function saveRequests() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(requests));
+} catch (error) {
+showToast('Browser storage is unavailable. This request could not be saved.');
+}
+}
+function escapeHTML(value) {
+const characters = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
+return String(value ?? '').replace(/[&<>"']/g, character => characters[character]);
+}
+function formatDate(isoDate) {
+const date = new Date(isoDate);
+if (Number.isNaN(date.getTime())) return 'Date unavailable';
+return new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+function statusBadge(status) {
+return `<span class="status-badge ${statusClasses[status]}">${escapeHTML(status)}</span>`;
+}
+function detailLabel(request) {
+if (!request.detail) return '';
+return `<p class="detail-label">Additional status: <strong>${escapeHTML(request.detail)}</strong></p>`;
+}
+function requestMeta(request) {
+return `<div class="request-meta">
+<strong>${escapeHTML(request.id)}</strong><span aria-hidden="true">•</span>
+<span>${escapeHTML(request.location)}</span><span aria-hidden="true">•</span>
+<time datetime="${escapeHTML(request.createdAt)}">${escapeHTML(formatDate(request.createdAt))}</time>
+</div>`;
+}
+function emptyState(title, message) {
+return `<div class="empty-state"><strong>${escapeHTML(title)}</strong><p>${escapeHTML(message)}</p></div>`;
+}
+function nextRequestId() {
+const highest = requests.reduce((highest, request) => {
+const match = /^WO-(\d+)$/.exec(request.id);
+return match ? Math.max(highest, Number(match[1])) : highest;
+}, 1000);
+return `WO-${highest + 1}`;
+}
+function showToast(message) {
+clearTimeout(toastTimer);
+toast.textContent = message;
+toast.hidden = false;
+toastTimer = setTimeout(() => { toast.hidden = true; }, 4500);
+}
+function renderRequester() {
+requestCount.textContent = `${requests.length} ${requests.length === 1 ? 'request' : 'requests'}`;
+if (!requests.length) {
+requesterList.innerHTML = emptyState('No requests yet', 'Submit the form above. Your requests will appear here and remain saved in this browser.');
+return;
+}
+requesterList.innerHTML = requests.map(request => `
+<article class="request-item">
+<div>
+${requestMeta(request)}
+<h3>${escapeHTML(request.title)}</h3>
+<p class="request-description">${escapeHTML(request.description)}</p>
+${detailLabel(request)}
+</div>
+${statusBadge(request.status)}
+</article>
+`).join('');
+}
+function renderStats() {
+statsGrid.innerHTML = statuses.map(status => {
+const count = requests.filter(request => request.status === status).length;
+return `<div class="stat-card"><span>${escapeHTML(status)}</span><strong>${count}</strong></div>`;
+}).join('');
+}
+function detailOptions(request) {
+if (request.status === 'In progress') {
+return ['', 'Investigating'];
+}
+if (request.status === 'On hold') {
+return ['', 'Waiting for parts', 'Contractor notified', 'Waiting on facility staff'];
+}
+return null;
+}
+function detailControl(request) {
+const options = detailOptions(request);
+if (!options) return '';
+const labels = { '': 'No additional status' };
+const optionHTML = options.map(option => {
+const label = labels[option] || option;
+const selected = (request.detail || '') === option ? ' selected' : '';
+return `<option value="${escapeHTML(option)}"${selected}>${escapeHTML(label)}</option>`;
+}).join('');
+return `<div class="detail-control">
+<label for="detail-${escapeHTML(request.id)}">Additional status (optional)</label>
+<select id="detail-${escapeHTML(request.id)}" data-detail-for="${escapeHTML(request.id)}">${optionHTML}</select>
+</div>`;
+}
+function actionButtons(request) {
+const id = escapeHTML(request.id);
+const button = (action, label, style = '') =>
+`<button class="button ${style}" type="button" data-action="${action}" data-id="${id}">${label}</button>`;
+if (request.status === 'Pending') {
+return button('approve', 'Approve request', 'button-primary') + button('deny', 'Deny request', 'button-danger');
+}
+if (request.status === 'Open') {
+return button('start', 'Start work', 'button-primary') + button('hold', 'Put on hold') + button('close', 'Close request');
+}
+if (request.status === 'In progress') {
+return button('reopen', 'Return to open') + button('hold', 'Put on hold') + button('close', 'Close request', 'button-primary');
+}
+if (request.status === 'On hold') {
+return button('start', 'Resume work', 'button-primary') + button('reopen', 'Return to open') + button('close', 'Close request');
+}
+return '';
+}
+function filteredRequests() {
+const query = searchField.value.trim().toLowerCase();
+return requests.filter(request => {
+const matchesStatus = statusFilter.value === 'All' || request.status === statusFilter.value;
+const searchable = `${request.id} ${request.location} ${request.title} ${request.description}`.toLowerCase();
+return matchesStatus && (!query || searchable.includes(query));
+});
+}
+function renderQueue() {
+const visibleRequests = filteredRequests();
+if (!visibleRequests.length) {
+const title = requests.length ? 'No matching requests' : 'No requests yet';
+const message = requests.length ? 'Try another status or search term.' : 'New requests will appear here for maintenance review.';
+queueList.innerHTML = emptyState(title, message);
+return;
+}
+queueList.innerHTML = visibleRequests.map(request => `
+<article class="queue-item">
+<div class="queue-item-top">
+<div>
+${requestMeta(request)}
+<h3>${escapeHTML(request.title)}</h3>
+<p class="request-description">${escapeHTML(request.description)}</p>
+${detailLabel(request)}
+</div>
+${statusBadge(request.status)}
+</div>
+${detailControl(request)}
+<div class="queue-actions">${actionButtons(request)}</div>
+</article>
+`).join('');
+}
+function renderAll() {
+renderRequester();
+renderStats();
+renderQueue();
+}
+function setView(view) {
+currentView = view;
+const requestView = document.getElementById('request-view');
+const queueView = document.getElementById('queue-view');
+const requestTab = document.getElementById('request-tab');
+const queueTab = document.getElementById('queue-tab');
+const showRequest = view === 'request';
+requestView.classList.toggle('hidden', !showRequest);
+requestView.hidden = !showRequest;
+queueView.classList.toggle('hidden', !showRequest);
+queueView.hidden = showRequest;
+requestTab.classList.toggle('active', showRequest);
+queueTab.classList.toggle('active', !showRequest);
+requestTab.setAttribute('aria-selected', String(showRequest));
+queueTab.setAttribute('aria-selected', String(!showRequest));
+roleToggle.textContent = showRequest ? 'Maintenance view' : 'Requester view';
+}
+form.addEventListener('submit', event => {
+event.preventDefault();
+const data = new FormData(form);
+const description = String(data.get('description') || '').trim();
+if (!description) {
+descriptionField.setCustomValidity('Please enter a description before submitting.');
+descriptionField.reportValidity();
+return;
+}
+descriptionField.setCustomValidity('');
+const now = new Date().toISOString();
+const request = {
+id: nextRequestId(),
+location: String(data.get('location')),
+title: String(data.get('title')),
+description,
+status: 'Pending',
+detail: '',
+createdAt: now,
+updatedAt: now
+};
+requests.unshift(request);
+saveRequests();
+form.reset();
+renderAll();
+showToast(`${request.id} submitted and sent to the maintenance queue as Pending.`);
+});
+descriptionField.addEventListener('input', () => descriptionField.setCustomValidity(''));
+document.querySelectorAll('.view-tab').forEach(tab => {
+tab.addEventListener('click', () => setView(tab.dataset.view));
+});
+roleToggle.addEventListener('click', () => setView(currentView === 'request' ? 'queue' : 'request'));
+queueList.addEventListener('click', event => {
+const button = event.target.closest('button[data-action]');
+if (!button) return;
+const request = requests.find(item => item.id === button.dataset.id);
+if (!request) return;
+const action = button.dataset.action;
+let nextStatus = request.status;
+let nextDetail = request.detail || '';
+if (action === 'approve' && request.status === 'Pending') nextStatus = 'Open';
+else if (action === 'deny' && request.status === 'Pending') nextStatus = 'Denied';
+else if (action === 'start' && ['Open', 'On hold'].includes(request.status)) nextStatus = 'In progress';
+else if (action === 'hold' && ['Open', 'In progress'].includes(request.status)) nextStatus = 'On hold';
+else if (action === 'close' && ['Open', 'In progress', 'On hold'].includes(request.status)) nextStatus = 'Closed';
+else if (action === 'reopen' && ['In progress', 'On hold'].includes(request.status)) nextStatus = 'Open';
+else return;
+if (nextStatus !== request.status) nextDetail = '';
+request.status = nextStatus;
+request.detail = nextDetail;
+request.updatedAt = new Date().toISOString();
+saveRequests();
+renderAll();
+showToast(`${request.id} updated to ${request.status}.`);
+});
+queueList.addEventListener('change', event => {
+const select = event.target.closest('select[data-detail-for]');
+if (!select) return;
+const request = requests.find(item => item.id === select.dataset.detailFor);
+if (!request) return;
+request.detail = select.value;
+request.updatedAt = new Date().toISOString();
+saveRequests();
+renderAll();
+});
+statusFilter.addEventListener('change', renderQueue);
+searchField.addEventListener('input', renderQueue);
+document.getElementById('export-button').addEventListener('click', () => {
+const payload = { exportedAt: new Date().toISOString(), requests };
+const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const link = document.createElement('a');
+link.href = url;
+link.download = `work-orders-${new Date().toISOString().slice(0, 10)}.json`;
+document.body.appendChild(link);
+link.click();
+link.remove();
+URL.revokeObjectURL(url);
+showToast('Request data exported as JSON.');
+});
+window.addEventListener('storage', event => {
+if (event.key === STORAGE_KEY) {
+requests = loadRequests();
+renderAll();
+}
+});
+renderAll();
+setView('request');
+})();</script>
+</body>
+</html>
