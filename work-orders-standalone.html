@@ -346,7 +346,7 @@ const queueTab = document.getElementById('queue-tab');
 const showRequest = view === 'request';
 requestView.classList.toggle('hidden', !showRequest);
 requestView.hidden = !showRequest;
-queueView.classList.toggle('hidden', !showRequest);
+queueView.classList.toggle('hidden', showRequest);
 queueView.hidden = showRequest;
 requestTab.classList.toggle('active', showRequest);
 queueTab.classList.toggle('active', !showRequest);
